@@ -1,0 +1,61 @@
+name: Build & Test (Windows)
+
+on:
+  push:
+    branches: [ main, feature/* ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  VCPKG_ROOT: C:\vcpkg
+  BUILD_TYPE: Release
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install CMake
+        uses: lukka/get-cmake@v3
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Bootstrap vcpkg
+        shell: pwsh
+        run: |
+          if (-Not (Test-Path "$env:VCPKG_ROOT")) {
+            New-Item -ItemType Directory -Path "$env:VCPKG_ROOT" -Force
+            git clone https://github.com/microsoft/vcpkg.git "$env:VCPKG_ROOT"
+            & "$env:VCPKG_ROOT\bootstrap-vcpkg.bat"
+          }
+
+      - name: Configure CMake
+        shell: pwsh
+        run: |
+          cmake -S . -B build `
+            -A x64 `
+            -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" `
+            -DCMAKE_BUILD_TYPE=$env:BUILD_TYPE
+
+      - name: Build
+        shell: pwsh
+        run: |
+          cmake --build build --config $env:BUILD_TYPE -j $env:NUMBER_OF_PROCESSORS
+
+      - name: Run tests
+        shell: pwsh
+        run: |
+          ctest --test-dir build --config $env:BUILD_TYPE --output-on-failure
+
+      - name: Upload build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: omniagent-windows
+          path: build/bin/omniagent.exe
+          retention-days: 7

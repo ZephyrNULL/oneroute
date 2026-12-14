@@ -1,0 +1,36 @@
+{
+  "name": "omniagent",
+  "version-semver": "0.1.0",
+  "description": "OmniAgent - Native desktop AI agent workspace and universal AI gateway/router with automatic failover.",
+  "homepage": "https://github.com/omniagent/omniagent",
+  "license": "MIT",
+  "builtin-baseline": "2025-01-15",
+
+  "dependencies": [
+    # C++20 standard library features assumed; no std dependency needed
+
+    # UI
+    "imgui[glfw-binding,opengl3-binding,font-awesome]",
+    "implot",
+
+    # HTTP / streaming / networking
+    "curl",
+    "cpp-httplib",
+    "openssl",
+
+    # JSON
+    "nlohmann-json",
+
+    # Local database
+    "sqlite3",
+
+    # Logging
+    "spdlog",
+
+    # Testing
+    "catch2",
+
+    # CLI parsing (optional, for scripts / tools)
+    "cli11"
+  ]
+}

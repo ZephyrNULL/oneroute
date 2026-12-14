@@ -1,0 +1,85 @@
+# ============================================================================
+# OmniAgent .gitignore
+# ============================================================================
+
+# Task prompt (not part of the project)
+prompt.txt
+
+# Build outputs
+build/
+build-*/
+out/
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.pdb
+*.idb
+*.obj
+*.o
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakePresets.json
+CMakeUserPresets.json
+install_manifest.txt
+cmake_build_cache/
+.vscode/
+
+# vcpkg
+vcpkg_installed/
+vcpkg-packages/
+packages/
+
+# IDE
+.idea/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.suo
+*.opensdf
+*.sdf
+
+# Logs / runtime data
+*.log
+logs/
+data/
+*.db
+*.db-shm
+*.db-wal
+secrets.vault
+omniagent.pass
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Python (scripts)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Package
+dist/
+*.zip
+*.tar.gz
+*.appimage
+
+# Local config overrides (user secrets)
+config/local.override.json
+
+# OS
+*.swp
+*.swo
+*~
