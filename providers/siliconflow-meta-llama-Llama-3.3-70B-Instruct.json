@@ -1,0 +1,23 @@
+{
+  "id": "siliconflow-meta-llama-Llama-3.3-70B-Instruct",
+  "display_name": "SiliconFlow - meta-llama/Llama-3.3-70B-Instruct",
+  "base_url": "https://api.siliconflow.cn/v1",
+  "auth": "bearer",
+  "api_format": "openai-compatible",
+  "models_endpoint": "/models",
+  "pricing_tier": "freemium",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming",
+    "tools",
+    "json-mode"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": false,
+  "local_only": false,
+  "static_models": [
+    "meta-llama/Llama-3.3-70B-Instruct"
+  ]
+}

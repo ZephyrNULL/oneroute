@@ -1,0 +1,27 @@
+{
+  "id": "ollama",
+  "display_name": "Ollama",
+  "base_url": "http://127.0.0.1:11434",
+  "auth": "none",
+  "api_format": "ollama",
+  "models_endpoint": "/api/tags",
+  "pricing_tier": "local",
+  "rate_limit_rpm": 0,
+  "capabilities": [
+    "chat",
+    "streaming",
+    "tools"
+  ],
+  "allow_failover_target": false,
+  "data_sensitivity": "local-only",
+  "verified": true,
+  "local_only": true,
+  "static_models": [
+    "llama3.2",
+    "llama3.1:70b",
+    "codellama",
+    "mistral",
+    "phi3",
+    "gemma2"
+  ]
+}

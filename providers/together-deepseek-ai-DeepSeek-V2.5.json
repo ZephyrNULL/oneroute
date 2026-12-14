@@ -1,0 +1,23 @@
+{
+  "id": "together-deepseek-ai-DeepSeek-V2.5",
+  "display_name": "Together AI - deepseek-ai/DeepSeek-V2.5",
+  "base_url": "https://api.together.xyz/v1",
+  "auth": "bearer",
+  "api_format": "openai-compatible",
+  "models_endpoint": "/models",
+  "pricing_tier": "paid",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming",
+    "tools",
+    "json-mode"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": true,
+  "local_only": false,
+  "static_models": [
+    "deepseek-ai/DeepSeek-V2.5"
+  ]
+}

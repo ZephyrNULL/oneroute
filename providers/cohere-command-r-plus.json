@@ -1,0 +1,21 @@
+{
+  "id": "cohere-command-r-plus",
+  "display_name": "Cohere - command-r-plus",
+  "base_url": "https://api.cohere.ai/v1",
+  "auth": "bearer",
+  "api_format": "cohere",
+  "models_endpoint": "/models",
+  "pricing_tier": "paid",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": true,
+  "local_only": false,
+  "static_models": [
+    "command-r-plus"
+  ]
+}

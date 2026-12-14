@@ -1,0 +1,19 @@
+{
+  "id": "google-gemini",
+  "display_name": "Google Gemini",
+  "base_url": "https://generativelanguage.googleapis.com",
+  "auth": "query",
+  "query_param": "key",
+  "api_format": "gemini",
+  "models_endpoint": "/v1beta/models",
+  "pricing_tier": "freemium",
+  "rate_limit_rpm": 60,
+  "capabilities": ["chat", "vision", "tools", "streaming", "embeddings"],
+  "allow_failover_target": true,
+  "data_sensitivity": "trusted",
+  "verified": true,
+  "models": [
+    {"id": "gemini-1.5-pro", "name": "Gemini 1.5 Pro", "context_window": 2097152, "capabilities": ["chat", "vision", "tools", "streaming"], "input_price_per_1k": 0.00125, "output_price_per_1k": 0.005, "verified": true},
+    {"id": "gemini-1.5-flash", "name": "Gemini 1.5 Flash", "context_window": 1048576, "capabilities": ["chat", "vision", "tools", "streaming"], "input_price_per_1k": 0.000075, "output_price_per_1k": 0.0003, "verified": true}
+  ]
+}

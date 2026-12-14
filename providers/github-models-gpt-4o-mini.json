@@ -1,0 +1,23 @@
+{
+  "id": "github-models-gpt-4o-mini",
+  "display_name": "GitHub Models - gpt-4o-mini",
+  "base_url": "https://models.github.ai/inference",
+  "auth": "bearer",
+  "api_format": "openai-compatible",
+  "models_endpoint": "/models",
+  "pricing_tier": "free",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming",
+    "tools",
+    "json-mode"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": false,
+  "local_only": false,
+  "static_models": [
+    "gpt-4o-mini"
+  ]
+}

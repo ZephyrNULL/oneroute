@@ -1,0 +1,23 @@
+{
+  "id": "cloudflare-cf-meta-llama-3.1-8b-instruct",
+  "display_name": "Cloudflare Workers AI - @cf/meta/llama-3.1-8b-instruct",
+  "base_url": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
+  "auth": "bearer",
+  "api_format": "openai-compatible",
+  "models_endpoint": "/models",
+  "pricing_tier": "freemium",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming",
+    "tools",
+    "json-mode"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": false,
+  "local_only": false,
+  "static_models": [
+    "@cf/meta/llama-3.1-8b-instruct"
+  ]
+}

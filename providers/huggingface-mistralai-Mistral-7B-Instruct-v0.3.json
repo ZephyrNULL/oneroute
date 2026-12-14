@@ -1,0 +1,23 @@
+{
+  "id": "huggingface-mistralai-Mistral-7B-Instruct-v0.3",
+  "display_name": "Hugging Face Inference - mistralai/Mistral-7B-Instruct-v0.3",
+  "base_url": "https://api-inference.huggingface.co/v1",
+  "auth": "bearer",
+  "api_format": "openai-compatible",
+  "models_endpoint": "/models",
+  "pricing_tier": "freemium",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming",
+    "tools",
+    "json-mode"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": false,
+  "local_only": false,
+  "static_models": [
+    "mistralai/Mistral-7B-Instruct-v0.3"
+  ]
+}

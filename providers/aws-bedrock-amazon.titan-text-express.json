@@ -1,0 +1,21 @@
+{
+  "id": "aws-bedrock-amazon.titan-text-express",
+  "display_name": "AWS Bedrock - amazon.titan-text-express",
+  "base_url": "https://bedrock-runtime.{region}.amazonaws.com",
+  "auth": "bearer",
+  "api_format": "bedrock",
+  "models_endpoint": "/models",
+  "pricing_tier": "paid",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": false,
+  "local_only": false,
+  "static_models": [
+    "amazon.titan-text-express"
+  ]
+}

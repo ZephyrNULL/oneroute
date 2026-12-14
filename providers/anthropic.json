@@ -1,0 +1,18 @@
+{
+  "id": "anthropic",
+  "display_name": "Anthropic",
+  "base_url": "https://api.anthropic.com",
+  "auth": "bearer",
+  "api_format": "anthropic",
+  "models_endpoint": "/v1/models",
+  "pricing_tier": "paid",
+  "rate_limit_rpm": 1000,
+  "capabilities": ["chat", "vision", "tools", "streaming"],
+  "allow_failover_target": true,
+  "data_sensitivity": "trusted",
+  "verified": true,
+  "models": [
+    {"id": "claude-3-5-sonnet-20241022", "name": "Claude 3.5 Sonnet", "context_window": 200000, "capabilities": ["chat", "vision", "tools", "streaming"], "input_price_per_1k": 0.003, "output_price_per_1k": 0.015, "verified": true},
+    {"id": "claude-3-haiku-20240307", "name": "Claude 3 Haiku", "context_window": 200000, "capabilities": ["chat", "vision", "tools", "streaming"], "input_price_per_1k": 0.00025, "output_price_per_1k": 0.00125, "verified": true}
+  ]
+}

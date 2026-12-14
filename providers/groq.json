@@ -1,0 +1,18 @@
+{
+  "id": "groq",
+  "display_name": "Groq",
+  "base_url": "https://api.groq.com/openai/v1",
+  "auth": "bearer",
+  "api_format": "openai-compatible",
+  "models_endpoint": "/models",
+  "pricing_tier": "freemium",
+  "rate_limit_rpm": 1000,
+  "capabilities": ["chat", "tools", "streaming", "json-mode"],
+  "allow_failover_target": true,
+  "data_sensitivity": "trusted",
+  "verified": true,
+  "models": [
+    {"id": "llama-3.3-70b-versatile", "name": "Llama 3.3 70b", "context_window": 131072, "capabilities": ["chat", "tools", "streaming", "json-mode"], "input_price_per_1k": 0.00059, "output_price_per_1k": 0.00079, "verified": true},
+    {"id": "llama-3.1-8b-instant", "name": "Llama 3.1 8b", "context_window": 131072, "capabilities": ["chat", "tools", "streaming", "json-mode"], "input_price_per_1k": 0.00005, "output_price_per_1k": 0.0001, "verified": true}
+  ]
+}

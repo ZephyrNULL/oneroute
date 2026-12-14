@@ -1,0 +1,21 @@
+{
+  "id": "ollama-gemma2",
+  "display_name": "Ollama - gemma2",
+  "base_url": "http://127.0.0.1:11434",
+  "auth": "none",
+  "api_format": "ollama",
+  "models_endpoint": "/models",
+  "pricing_tier": "local",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "local-only",
+  "verified": true,
+  "local_only": true,
+  "static_models": [
+    "gemma2"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "mistral-mistral-large-2407",
+  "display_name": "Mistral AI - mistral-large-2407",
+  "base_url": "https://api.mistral.ai/v1",
+  "auth": "bearer",
+  "api_format": "openai-compatible",
+  "models_endpoint": "/models",
+  "pricing_tier": "paid",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming",
+    "tools",
+    "json-mode"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": true,
+  "local_only": false,
+  "static_models": [
+    "mistral-large-2407"
+  ]
+}

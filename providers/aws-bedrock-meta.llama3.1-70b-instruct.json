@@ -1,0 +1,21 @@
+{
+  "id": "aws-bedrock-meta.llama3.1-70b-instruct",
+  "display_name": "AWS Bedrock - meta.llama3.1-70b-instruct",
+  "base_url": "https://bedrock-runtime.{region}.amazonaws.com",
+  "auth": "bearer",
+  "api_format": "bedrock",
+  "models_endpoint": "/models",
+  "pricing_tier": "paid",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": false,
+  "local_only": false,
+  "static_models": [
+    "meta.llama3.1-70b-instruct"
+  ]
+}

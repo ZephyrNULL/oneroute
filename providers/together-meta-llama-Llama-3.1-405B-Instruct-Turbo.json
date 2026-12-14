@@ -1,0 +1,23 @@
+{
+  "id": "together-meta-llama-Llama-3.1-405B-Instruct-Turbo",
+  "display_name": "Together AI - meta-llama/Llama-3.1-405B-Instruct-Turbo",
+  "base_url": "https://api.together.xyz/v1",
+  "auth": "bearer",
+  "api_format": "openai-compatible",
+  "models_endpoint": "/models",
+  "pricing_tier": "paid",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming",
+    "tools",
+    "json-mode"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": true,
+  "local_only": false,
+  "static_models": [
+    "meta-llama/Llama-3.1-405B-Instruct-Turbo"
+  ]
+}

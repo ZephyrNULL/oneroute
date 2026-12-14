@@ -1,0 +1,35 @@
+{
+  "routing": {
+    "strategy": "priority",
+    "max_failover_hops": 5,
+    "total_request_deadline_seconds": 60,
+    "backoff": {
+      "base_ms": 250,
+      "max_ms": 8000,
+      "jitter_ms": 300
+    },
+    "circuit_breaker": {
+      "failure_threshold": 5,
+      "cooldown_seconds": 30,
+      "half_open_successes": 3
+    },
+    "scoring_weights": {
+      "health": 0.30,
+      "success_rate": 0.25,
+      "latency_p95": 0.20,
+      "free_quota": 0.10,
+      "cost": 0.10,
+      "user_priority": 0.05
+    },
+    "retry_content_refusals": false,
+    "failover_allow_untrusted": false,
+    "failover_allow_list": [],
+    "failover_local_only": false
+  },
+  "data_dir": "data",
+  "http_timeout_ms": 30000,
+  "gateway_enabled": false,
+  "gateway_port": 8765,
+  "failover_warning_shown": false,
+  "sensitive_mode": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "azure-openai-gpt-4o",
+  "display_name": "Azure OpenAI - gpt-4o",
+  "base_url": "https://{resource}.openai.azure.com",
+  "auth": "bearer",
+  "api_format": "azure-openai",
+  "models_endpoint": "/models",
+  "pricing_tier": "paid",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming",
+    "tools",
+    "json-mode"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": true,
+  "local_only": false,
+  "static_models": [
+    "gpt-4o"
+  ]
+}

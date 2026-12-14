@@ -1,0 +1,22 @@
+{
+  "id": "aws-bedrock-anthropic.claude-3-5-sonnet",
+  "display_name": "AWS Bedrock - anthropic.claude-3-5-sonnet",
+  "base_url": "https://bedrock-runtime.{region}.amazonaws.com",
+  "auth": "bearer",
+  "api_format": "bedrock",
+  "models_endpoint": "/models",
+  "pricing_tier": "paid",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming",
+    "vision"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": false,
+  "local_only": false,
+  "static_models": [
+    "anthropic.claude-3-5-sonnet"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "nvidia-nim-mistralai-mistral-nemo",
+  "display_name": "NVIDIA NIM - mistralai/mistral-nemo",
+  "base_url": "https://integrate.api.nvidia.com/v1",
+  "auth": "bearer",
+  "api_format": "openai-compatible",
+  "models_endpoint": "/models",
+  "pricing_tier": "paid",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming",
+    "tools",
+    "json-mode"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": false,
+  "local_only": false,
+  "static_models": [
+    "mistralai/mistral-nemo"
+  ]
+}

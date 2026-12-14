@@ -1,0 +1,20 @@
+{
+  "id": "llamacpp",
+  "display_name": "llama.cpp",
+  "base_url": "http://127.0.0.1:8080",
+  "auth": "none",
+  "api_format": "openai-compatible",
+  "models_endpoint": "/models",
+  "pricing_tier": "local",
+  "rate_limit_rpm": 0,
+  "capabilities": [
+    "chat",
+    "streaming",
+    "tools"
+  ],
+  "allow_failover_target": false,
+  "data_sensitivity": "local-only",
+  "verified": false,
+  "local_only": true,
+  "static_models": []
+}

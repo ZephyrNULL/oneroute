@@ -1,0 +1,23 @@
+{
+  "id": "fireworks-accounts-fireworks-models-mixtral-8x22b-",
+  "display_name": "Fireworks AI - accounts/fireworks/models/mixtral-8x22b-instruct",
+  "base_url": "https://api.fireworks.ai/inference/v1",
+  "auth": "bearer",
+  "api_format": "openai-compatible",
+  "models_endpoint": "/models",
+  "pricing_tier": "paid",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming",
+    "tools",
+    "json-mode"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": true,
+  "local_only": false,
+  "static_models": [
+    "accounts/fireworks/models/mixtral-8x22b-instruct"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "cerebras-llama3.1-8b",
+  "display_name": "Cerebras - llama3.1-8b",
+  "base_url": "https://api.cerebras.ai/v1",
+  "auth": "bearer",
+  "api_format": "openai-compatible",
+  "models_endpoint": "/models",
+  "pricing_tier": "freemium",
+  "rate_limit_rpm": 100,
+  "capabilities": [
+    "chat",
+    "streaming",
+    "tools",
+    "json-mode"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "any",
+  "verified": false,
+  "local_only": false,
+  "static_models": [
+    "llama3.1-8b"
+  ]
+}
