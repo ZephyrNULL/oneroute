@@ -59,8 +59,8 @@ public:
         return (entry_.capabilities & cap) == cap;
     }
 
-    // Estimate cost for a request/response
-    double estimate_cost(uint64_t tokens_in, uint64_t tokens_out) const;
+    // Estimate cost for a request/response for a given model
+    double estimate_cost(std::string_view model, uint64_t tokens_in, uint64_t tokens_out) const;
 
 protected:
     ProviderEntry entry_;

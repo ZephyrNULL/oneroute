@@ -1,5 +1,7 @@
 #include "ui/main_window.h"
 #include "ui/theme.h"
+#include "ui/widgets/toasts.h"
+#include "ui/widgets/command_palette.h"
 #include <imgui.h>
 #include <implot.h>
 
@@ -31,6 +33,10 @@ void MainWindow::render() {
             ImGui::MenuItem("Logs", nullptr, &open_logs_);
             ImGui::MenuItem("Settings", nullptr, &open_settings_);
             ImGui::MenuItem("Agent Trace", nullptr, &open_agent_trace_);
+            ImGui::Separator();
+            if (ImGui::MenuItem("Command Palette", "Ctrl+K")) {
+                command_palette_.set_open(true);
+            }
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Theme")) {
@@ -41,6 +47,9 @@ void MainWindow::render() {
         ImGui::EndMenuBar();
     }
 
+    command_palette_.check_shortcut();
+    command_palette_.render();
+
     chat_panel_.render(&open_chat_);
     providers_panel_.render(&open_providers_);
     routing_panel_.render(&open_routing_);
@@ -50,6 +59,9 @@ void MainWindow::render() {
     logs_panel_.render(&open_logs_);
     settings_panel_.render(&open_settings_);
     agent_trace_panel_.render(&open_agent_trace_);
+
+    // Toasts (render last, on top)
+    Toasts::instance().render();
 
     ImGui::End();
 }

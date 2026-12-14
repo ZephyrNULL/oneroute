@@ -1,5 +1,6 @@
 #include "agent/tools/file_tool.h"
 #include "core/logging.h"
+#include <nlohmann/json.hpp>
 #include <fstream>
 #include <sstream>
 #include <filesystem>

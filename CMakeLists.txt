@@ -95,7 +95,6 @@ set(UI_SOURCES
     src/ui/panels/tools_panel.cpp
     src/ui/panels/logs_panel.cpp
     src/ui/panels/settings_panel.cpp
-    src/ui/widgets/markdown.cpp
     src/ui/widgets/toasts.cpp
     src/ui/widgets/command_palette.cpp
     src/ui/theme.cpp

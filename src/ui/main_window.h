@@ -12,6 +12,7 @@
 #include "ui/panels/logs_panel.h"
 #include "ui/panels/settings_panel.h"
 #include "ui/panels/agent_trace_panel.h"
+#include "ui/widgets/command_palette.h"
 
 namespace omniagent::ui {
 
@@ -34,6 +35,7 @@ private:
     LogsPanel logs_panel_;
     SettingsPanel settings_panel_;
     AgentTracePanel agent_trace_panel_;
+    CommandPalette command_palette_;
 
     bool open_chat_ = true;
     bool open_providers_ = true;
