@@ -1,0 +1,31 @@
+{
+  "id": "perplexity",
+  "display_name": "Perplexity AI",
+  "base_url": "https://api.perplexity.ai",
+  "auth": "bearer",
+  "api_format": "openai-compatible",
+  "models_endpoint": "/models",
+  "pricing_tier": "freemium",
+  "rate_limit_rpm": 20,
+  "capabilities": [
+    "chat",
+    "streaming"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "trusted",
+  "verified": true,
+  "models": [
+    {
+      "id": "llama-3.1-sonar-small-128k-online",
+      "name": "Sonar Small Online",
+      "context_window": 127072,
+      "capabilities": [
+        "chat",
+        "streaming"
+      ],
+      "input_price_per_1k": 0.0002,
+      "output_price_per_1k": 0.0002,
+      "verified": true
+    }
+  ]
+}

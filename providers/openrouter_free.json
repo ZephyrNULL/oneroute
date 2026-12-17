@@ -1,0 +1,58 @@
+{
+  "id": "openrouter-free",
+  "display_name": "OpenRouter (Free Models)",
+  "base_url": "https://openrouter.ai/api/v1",
+  "auth": "bearer",
+  "api_format": "openai-compatible",
+  "models_endpoint": "/models",
+  "pricing_tier": "free",
+  "rate_limit_rpm": 20,
+  "capabilities": [
+    "chat",
+    "vision",
+    "tools",
+    "streaming",
+    "json-mode"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "trusted",
+  "verified": true,
+  "models": [
+    {
+      "id": "meta-llama/llama-3.1-8b-instruct:free",
+      "name": "Llama 3.1 8B Instruct (Free)",
+      "context_window": 131072,
+      "capabilities": [
+        "chat",
+        "streaming"
+      ],
+      "input_price_per_1k": 0.0,
+      "output_price_per_1k": 0.0,
+      "verified": true
+    },
+    {
+      "id": "google/gemma-2-9b-it:free",
+      "name": "Gemma 2 9B IT (Free)",
+      "context_window": 8192,
+      "capabilities": [
+        "chat",
+        "streaming"
+      ],
+      "input_price_per_1k": 0.0,
+      "output_price_per_1k": 0.0,
+      "verified": true
+    },
+    {
+      "id": "mistralai/mistral-7b-instruct:free",
+      "name": "Mistral 7B Instruct (Free)",
+      "context_window": 32768,
+      "capabilities": [
+        "chat",
+        "streaming"
+      ],
+      "input_price_per_1k": 0.0,
+      "output_price_per_1k": 0.0,
+      "verified": true
+    }
+  ]
+}

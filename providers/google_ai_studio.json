@@ -1,0 +1,67 @@
+{
+  "id": "google-ai-studio",
+  "display_name": "Google AI Studio (Gemini Free)",
+  "base_url": "https://generativelanguage.googleapis.com",
+  "auth": "query",
+  "query_param": "key",
+  "api_format": "gemini",
+  "models_endpoint": "/v1beta/models",
+  "pricing_tier": "free",
+  "rate_limit_rpm": 15,
+  "capabilities": [
+    "chat",
+    "vision",
+    "tools",
+    "streaming",
+    "embeddings",
+    "json-mode"
+  ],
+  "allow_failover_target": true,
+  "data_sensitivity": "trusted",
+  "verified": true,
+  "models": [
+    {
+      "id": "gemini-2.0-flash",
+      "name": "Gemini 2.0 Flash",
+      "context_window": 1048576,
+      "capabilities": [
+        "chat",
+        "vision",
+        "tools",
+        "streaming",
+        "json-mode"
+      ],
+      "input_price_per_1k": 0.0,
+      "output_price_per_1k": 0.0,
+      "verified": true
+    },
+    {
+      "id": "gemini-2.0-flash-lite",
+      "name": "Gemini 2.0 Flash Lite",
+      "context_window": 1048576,
+      "capabilities": [
+        "chat",
+        "vision",
+        "tools",
+        "streaming"
+      ],
+      "input_price_per_1k": 0.0,
+      "output_price_per_1k": 0.0,
+      "verified": true
+    },
+    {
+      "id": "gemini-1.5-flash",
+      "name": "Gemini 1.5 Flash (Free)",
+      "context_window": 1048576,
+      "capabilities": [
+        "chat",
+        "vision",
+        "tools",
+        "streaming"
+      ],
+      "input_price_per_1k": 0.0,
+      "output_price_per_1k": 0.0,
+      "verified": true
+    }
+  ]
+}

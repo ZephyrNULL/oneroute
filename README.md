@@ -282,6 +282,7 @@ Native desktop AI agent workspace and universal AI gateway/router.
 | `github-models-gpt-4o` | GitHub Models - gpt-4o | openai-compatible | Free | chat, streaming, tools, json-mode | no |
 | `github-models-gpt-4o-mini` | GitHub Models - gpt-4o-mini | openai-compatible | Free | chat, streaming, tools, json-mode | no |
 | `github-models-meta-llama-Llama-3.3-70B-Instruct` | GitHub Models - meta-llama/Llama-3.3-70B-Instruct | openai-compatible | Free | chat, streaming, tools, json-mode | no |
+| `google-ai-studio` | Google AI Studio (Gemini Free) | gemini | Free | chat, vision, tools, streaming, embeddings, json-mode | yes |
 | `google-gemini` | Google Gemini | gemini | Freemium | chat, vision, tools, streaming, embeddings | yes |
 | `groq` | Groq | openai-compatible | Freemium | chat, tools, streaming, json-mode | yes |
 | `groq-gemma-7b-it` | Groq - gemma-7b-it | openai-compatible | Freemium | chat, streaming, tools, json-mode | yes |
@@ -318,6 +319,7 @@ Native desktop AI agent workspace and universal AI gateway/router.
 | `openrouter-cohere-command-r-plus` | OpenRouter - cohere/command-r-plus | openai-compatible | Freemium | chat, streaming, tools, json-mode | yes |
 | `openrouter-deepseek-deepseek-chat` | OpenRouter - deepseek/deepseek-chat | openai-compatible | Freemium | chat, streaming, tools, json-mode | yes |
 | `openrouter-deepseek-deepseek-coder` | OpenRouter - deepseek/deepseek-coder | openai-compatible | Freemium | chat, streaming, tools, json-mode | yes |
+| `openrouter-free` | OpenRouter (Free Models) | openai-compatible | Free | chat, vision, tools, streaming, json-mode | yes |
 | `openrouter-google-gemini-1.5-flash` | OpenRouter - google/gemini-1.5-flash | openai-compatible | Freemium | chat, streaming, tools, json-mode, vision | yes |
 | `openrouter-google-gemini-1.5-pro` | OpenRouter - google/gemini-1.5-pro | openai-compatible | Freemium | chat, streaming, tools, json-mode, vision | yes |
 | `openrouter-meta-llama-llama-3.1-405b-instruct` | OpenRouter - meta-llama/llama-3.1-405b-instruct | openai-compatible | Freemium | chat, streaming, tools, json-mode | yes |
@@ -329,6 +331,8 @@ Native desktop AI agent workspace and universal AI gateway/router.
 | `openrouter-nvidia-nemotron-4-340b-instruct` | OpenRouter - nvidia/nemotron-4-340b-instruct | openai-compatible | Freemium | chat, streaming, tools, json-mode | yes |
 | `openrouter-qwen-qwen-2.5-72b-instruct` | OpenRouter - qwen/qwen-2.5-72b-instruct | openai-compatible | Freemium | chat, streaming, tools, json-mode | yes |
 | `openrouter-x-ai-grok-2-latest` | OpenRouter - x-ai/grok-2-latest | openai-compatible | Freemium | chat, streaming, tools, json-mode | yes |
+| `perplexity` | Perplexity AI | openai-compatible | Freemium | chat, streaming | yes |
+| `sambanova` | SambaNova Cloud (Free) | openai-compatible | Free | chat, streaming, tools, json-mode | yes |
 | `siliconflow-Qwen-Qwen2.5-72B-Instruct` | SiliconFlow - Qwen/Qwen2.5-72B-Instruct | openai-compatible | Freemium | chat, streaming, tools, json-mode | no |
 | `siliconflow-meta-llama-Llama-3.3-70B-Instruct` | SiliconFlow - meta-llama/Llama-3.3-70B-Instruct | openai-compatible | Freemium | chat, streaming, tools, json-mode | no |
 | `together-Qwen-Qwen2.5-72B-Instruct-Turbo` | Together AI - Qwen/Qwen2.5-72B-Instruct-Turbo | openai-compatible | Paid | chat, streaming, tools, json-mode | yes |
