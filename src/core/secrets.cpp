@@ -8,6 +8,9 @@
 #include <sstream>
 #include <map>
 #include <cstring>
+#include <string>
+#include <algorithm>
+#include <cstdint>
 
 #if defined(_WIN32)
 #include <windows.h>
@@ -94,7 +97,7 @@ std::string aes_gcm_encrypt(std::string_view plaintext,
     EVP_CIPHER_CTX_free(ctx);
 
     // Format: nonce_hex(24) + tag_hex(32) + ct_hex
-    return nonce_hex + hex_encode(tag, 16) + hex_encode(ct.data(), ct_len);
+    return std::string(nonce_hex) + hex_encode(tag, 16) + hex_encode(ct.data(), ct_len);
 }
 
 std::string aes_gcm_decrypt(std::string_view ciphertext_bundle,
@@ -315,7 +318,8 @@ std::vector<std::string> SecretStore::list_for_provider(std::string_view provide
 
 bool SecretStore::change_passphrase(std::string_view old_pass,
                                      std::string_view new_pass) {
-    if (!unlocked_) return false;
+    (void)old_pass;
+    if (!unlocked_ || !impl_) return false;
     std::string salt = "omniagent-vault-salt-" + impl_->vault_path;
     auto key = derive_key(new_pass, salt, 32);
     if (key.empty()) return false;

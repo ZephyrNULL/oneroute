@@ -21,12 +21,12 @@ bool Router::initialize(const RoutingConfig& config,
     return engine_ != nullptr;
 }
 
-ChatResponse Router::chat(const providers::ChatRequest& req,
-                           const std::vector<providers::ProviderEntry>& eligible,
+providers::ChatResponse Router::chat(const providers::ChatRequest& req,
+                           const std::vector<ProviderEntry>& eligible,
                            bool sensitive) {
     std::lock_guard<std::mutex> lock(mutex_);
     if (!engine_) {
-        ChatResponse r;
+        providers::ChatResponse r;
         r.error = "Router not initialized";
         return r;
     }

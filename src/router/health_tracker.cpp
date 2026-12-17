@@ -20,12 +20,12 @@ void HealthTracker::record_request(std::string_view provider_id,
         h.total_tokens_in += tokens_in;
         h.total_tokens_out += tokens_out;
         h.estimated_cost_usd += cost_usd;
-        h.last_success = core::Clock::now();
+        h.last_success = Clock::now();
         h.consecutive_successes++;
         h.consecutive_failures = 0;
     }
     if (!success) {
-        h.last_failure = core::Clock::now();
+        h.last_failure = Clock::now();
         h.consecutive_failures++;
         h.consecutive_successes = 0;
     }

@@ -18,7 +18,7 @@ class Strategy {
 public:
     virtual ~Strategy() = default;
     virtual std::vector<RoutingCandidate> select(
-        const std::vector<providers::ProviderEntry>& providers,
+        const std::vector<ProviderEntry>& providers,
         const std::string& current_provider = {}) const = 0;
     virtual std::string name() const = 0;
 };
@@ -26,7 +26,7 @@ public:
 class PriorityStrategy : public Strategy {
 public:
     std::vector<RoutingCandidate> select(
-        const std::vector<providers::ProviderEntry>& providers,
+        const std::vector<ProviderEntry>& providers,
         const std::string& current_provider = {}) const override;
     std::string name() const override { return "priority"; }
 };
@@ -34,7 +34,7 @@ public:
 class RoundRobinStrategy : public Strategy {
 public:
     std::vector<RoutingCandidate> select(
-        const std::vector<providers::ProviderEntry>& providers,
+        const std::vector<ProviderEntry>& providers,
         const std::string& current_provider = {}) const override;
     std::string name() const override { return "round_robin"; }
 
@@ -45,7 +45,7 @@ private:
 class LowestCostStrategy : public Strategy {
 public:
     std::vector<RoutingCandidate> select(
-        const std::vector<providers::ProviderEntry>& providers,
+        const std::vector<ProviderEntry>& providers,
         const std::string& current_provider = {}) const override;
     std::string name() const override { return "lowest_cost"; }
 };
@@ -53,7 +53,7 @@ public:
 class FreeFirstStrategy : public Strategy {
 public:
     std::vector<RoutingCandidate> select(
-        const std::vector<providers::ProviderEntry>& providers,
+        const std::vector<ProviderEntry>& providers,
         const std::string& current_provider = {}) const override;
     std::string name() const override { return "free_first"; }
 };

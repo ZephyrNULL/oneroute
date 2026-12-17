@@ -30,12 +30,12 @@ CircuitBreaker::CircuitState CircuitBreaker::record_failure() {
     ++consecutive_failures_;
     if (state_ == CircuitState::HalfOpen) {
         state_ = CircuitState::Open;
-        opened_at_ = core::Clock::now();
+        opened_at_ = Clock::now();
         consecutive_successes_ = 0;
     } else if (state_ == CircuitState::Closed &&
                consecutive_failures_ >= failure_threshold_) {
         state_ = CircuitState::Open;
-        opened_at_ = core::Clock::now();
+        opened_at_ = Clock::now();
     }
     return state_;
 }
@@ -44,8 +44,8 @@ bool CircuitBreaker::allow_request() const {
     std::lock_guard<std::mutex> lock(mutex_);
     if (state_ == CircuitState::Closed) return true;
     if (state_ == CircuitState::Open) {
-        auto now = core::Clock::now();
-        auto elapsed = std::chrono::duration_cast<core::Seconds>(now - opened_at_).count();
+        auto now = Clock::now();
+        auto elapsed = std::chrono::duration_cast<Seconds>(now - opened_at_).count();
         if (elapsed >= static_cast<long long>(cooldown_seconds_)) {
             // Transition to half-open - but this is a const method, so just return true
             // The state transition happens on next record_success/record_failure

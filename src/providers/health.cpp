@@ -1,6 +1,8 @@
 #include "providers/health.h"
 #include "core/logging.h"
 #include <sstream>
+#include <nlohmann/json.hpp>
+#include <curl/curl.h>
 
 namespace omniagent::providers {
 
@@ -31,7 +33,7 @@ int HealthChecker::probe(std::string_view base_url,
     if (res == CURLE_OK) {
         curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &http_code);
     } else {
-        Logging::logger()->warn("Health probe failed for {}: {}", url, curl_easy_strerror(res));
+        core::Logging::logger()->warn("Health probe failed for {}: {}", url, curl_easy_strerror(res));
         http_code = -1;
     }
     curl_easy_cleanup(curl);
@@ -72,10 +74,10 @@ std::vector<std::string> HealthChecker::fetch_models(std::string_view base_url,
                 }
             }
         } catch (...) {
-            Logging::logger()->warn("Failed to parse model list from {}", url);
+            core::Logging::logger()->warn("Failed to parse model list from {}", url);
         }
     } else {
-        Logging::logger()->warn("Failed to fetch models from {}: {}", url, curl_easy_strerror(res));
+        core::Logging::logger()->warn("Failed to fetch models from {}: {}", url, curl_easy_strerror(res));
     }
     curl_easy_cleanup(curl);
     return models;

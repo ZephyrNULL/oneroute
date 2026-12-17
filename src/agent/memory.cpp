@@ -18,7 +18,7 @@ Memory::~Memory() {
 bool Memory::open(std::string_view db_path) {
     int rc = sqlite3_open(std::string(db_path).c_str(), &db_);
     if (rc != SQLITE_OK) {
-        Logging::logger()->error("Failed to open memory database: {}", sqlite3_errmsg(db_));
+        core::Logging::logger()->error("Failed to open memory database: {}", sqlite3_errmsg(db_));
         return false;
     }
     const char* sql = R"(
@@ -33,7 +33,7 @@ bool Memory::open(std::string_view db_path) {
     char* err = nullptr;
     rc = sqlite3_exec(db_, sql, nullptr, nullptr, &err);
     if (rc != SQLITE_OK) {
-        Logging::logger()->error("Failed to create conversations table: {}", err ? err : "unknown");
+        core::Logging::logger()->error("Failed to create conversations table: {}", err ? err : "unknown");
         sqlite3_free(err);
         return false;
     }

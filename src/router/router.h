@@ -18,8 +18,8 @@ public:
                     std::shared_ptr<Strategy> strategy,
                     AdapterFactory adapter_factory);
 
-    ChatResponse chat(const providers::ChatRequest& req,
-                      const std::vector<providers::ProviderEntry>& eligible,
+    providers::ChatResponse chat(const providers::ChatRequest& req,
+                      const std::vector<ProviderEntry>& eligible,
                       bool sensitive = false);
 
     const std::vector<FailoverAttempt>& last_attempts() const;

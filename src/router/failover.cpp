@@ -93,7 +93,7 @@ bool FailoverEngine::should_rotate_key(FailureType type) const {
     }
 }
 
-bool FailoverEngine::is_privacy_allowed(const providers::ProviderEntry& p,
+bool FailoverEngine::is_privacy_allowed(const ProviderEntry& p,
                                          bool sensitive) const {
     if (sensitive) {
         // Sensitive conversations: only trusted or local providers, and must allow failover
@@ -106,14 +106,14 @@ bool FailoverEngine::is_privacy_allowed(const providers::ProviderEntry& p,
     return p.allow_failover_target;
 }
 
-ChatResponse FailoverEngine::execute(const providers::ChatRequest& req,
-                                      const std::vector<providers::ProviderEntry>& eligible_providers,
+providers::ChatResponse FailoverEngine::execute(const providers::ChatRequest& req,
+                                      const std::vector<ProviderEntry>& eligible_providers,
                                       bool sensitive) {
-    ChatResponse final_resp;
+    providers::ChatResponse final_resp;
     attempts_.clear();
 
-    auto start = core::Clock::now();
-    auto deadline = start + core::Seconds(config_.total_request_deadline_seconds);
+    auto start = Clock::now();
+    auto deadline = start + Seconds(config_.total_request_deadline_seconds);
 
     // Build candidate list from strategy
     auto candidates = strategy_->select(eligible_providers);
@@ -149,7 +149,7 @@ ChatResponse FailoverEngine::execute(const providers::ChatRequest& req,
     size_t candidate_idx = 0;
 
     while (candidate_idx < scored.size() && hops < config_.max_failover_hops) {
-        auto now = core::Clock::now();
+        auto now = Clock::now();
         if (now >= deadline) break;
 
         auto& cand = scored[candidate_idx];
@@ -178,9 +178,9 @@ ChatResponse FailoverEngine::execute(const providers::ChatRequest& req,
         auto adapter = adapter_factory_(entry);
         if (!adapter) { candidate_idx++; continue; }
 
-        auto attempt_start = core::Clock::now();
-        ChatResponse resp = adapter->chat(req);
-        auto attempt_end = core::Clock::now();
+        auto attempt_start = Clock::now();
+        providers::ChatResponse resp = adapter->chat(req);
+        auto attempt_end = Clock::now();
         double latency_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
                                 attempt_end - attempt_start).count();
 
@@ -218,7 +218,7 @@ ChatResponse FailoverEngine::execute(const providers::ChatRequest& req,
         if (should_retry_same_key(ft) && hops < 2) {
             // Retry once on same key with backoff
             uint32_t backoff_ms = config_.backoff.base_ms;
-            std::this_thread::sleep_for(core::Milliseconds(backoff_ms));
+            std::this_thread::sleep_for(Milliseconds(backoff_ms));
             resp = adapter->chat(req);
             if (resp.error.empty()) {
                 attempt.success = true;

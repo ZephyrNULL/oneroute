@@ -4,6 +4,7 @@
 #include <string_view>
 #include <optional>
 #include <vector>
+#include <memory>
 
 namespace omniagent::core {
 

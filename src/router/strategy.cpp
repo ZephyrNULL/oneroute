@@ -4,7 +4,7 @@
 namespace omniagent::router {
 
 std::vector<RoutingCandidate> PriorityStrategy::select(
-    const std::vector<providers::ProviderEntry>& providers,
+    const std::vector<ProviderEntry>& providers,
     const std::string& current_provider) const {
     std::vector<RoutingCandidate> result;
     for (auto& p : providers) {
@@ -15,7 +15,7 @@ std::vector<RoutingCandidate> PriorityStrategy::select(
 }
 
 std::vector<RoutingCandidate> RoundRobinStrategy::select(
-    const std::vector<providers::ProviderEntry>& providers,
+    const std::vector<ProviderEntry>& providers,
     const std::string& current_provider) const {
     std::vector<RoutingCandidate> result;
     for (auto& p : providers) {
@@ -30,7 +30,7 @@ std::vector<RoutingCandidate> RoundRobinStrategy::select(
 }
 
 std::vector<RoutingCandidate> LowestCostStrategy::select(
-    const std::vector<providers::ProviderEntry>& providers,
+    const std::vector<ProviderEntry>& providers,
     const std::string& current_provider) const {
     std::vector<RoutingCandidate> result;
     for (auto& p : providers) {
@@ -45,7 +45,7 @@ std::vector<RoutingCandidate> LowestCostStrategy::select(
 }
 
 std::vector<RoutingCandidate> FreeFirstStrategy::select(
-    const std::vector<providers::ProviderEntry>& providers,
+    const std::vector<ProviderEntry>& providers,
     const std::string& current_provider) const {
     std::vector<RoutingCandidate> free, paid;
     for (auto& p : providers) {

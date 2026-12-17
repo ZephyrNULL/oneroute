@@ -1,4 +1,4 @@
-#include "providers/adapters/cohere.h"
+﻿#include "providers/adapters/cohere.h"
 #include "core/logging.h"
 #include "core/redaction.h"
 #include <curl/curl.h>
@@ -59,7 +59,7 @@ ChatResponse CohereAdapter::chat(const ChatRequest& req) {
     } else {
         try {
             auto jr = nlohmann::json::parse(response);
-            resp.text = jr.value("text", "");
+            resp.content = jr.value("text", "");
             resp.model = req.model;
         } catch (...) {
             resp.error = "parse error";
@@ -72,3 +72,4 @@ ChatResponse CohereAdapter::chat(const ChatRequest& req) {
 }
 
 } // namespace omniagent::providers
+

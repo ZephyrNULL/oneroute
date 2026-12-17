@@ -45,7 +45,7 @@ std::string AgentLoop::run(std::string_view user_input,
 
         auto resp = router_->chat(req, {}, sensitive_);
         if (!resp.error.empty()) {
-            Logging::logger()->error("Agent step {} failed: {}", step + 1, resp.error);
+            core::Logging::logger()->error("Agent step {} failed: {}", step + 1, resp.error);
             final_response = "Error: " + resp.error;
             break;
         }

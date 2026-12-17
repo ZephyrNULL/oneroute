@@ -16,9 +16,11 @@
 
 namespace omniagent::providers { class Provider; }
 
+namespace omniagent::router {
+
 // Adapter factory function type: creates a Provider for a given entry.
 using AdapterFactory = std::function<std::unique_ptr<providers::Provider>(
-    const providers::ProviderEntry&)>;
+    const ProviderEntry&)>;
 
 // Classification of a provider failure for failover decisions.
 enum class FailureType {
@@ -60,8 +62,8 @@ public:
                    AdapterFactory adapter_factory);
 
     // Execute a chat request with automatic failover.
-    ChatResponse execute(const providers::ChatRequest& req,
-                         const std::vector<providers::ProviderEntry>& eligible_providers,
+    providers::ChatResponse execute(const providers::ChatRequest& req,
+                         const std::vector<ProviderEntry>& eligible_providers,
                          bool sensitive = false);
 
     const std::vector<FailoverAttempt>& last_attempts() const { return attempts_; }
@@ -71,7 +73,7 @@ private:
     bool should_failover_immediately(FailureType type) const;
     bool should_retry_same_key(FailureType type) const;
     bool should_rotate_key(FailureType type) const;
-    bool is_privacy_allowed(const providers::ProviderEntry& p, bool sensitive) const;
+    bool is_privacy_allowed(const ProviderEntry& p, bool sensitive) const;
 
     RoutingConfig config_;
     std::shared_ptr<Strategy> strategy_;

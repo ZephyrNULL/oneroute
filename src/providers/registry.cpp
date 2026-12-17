@@ -26,9 +26,9 @@ bool Registry::load_directory(std::string_view dir_path) {
 }
 
 bool Registry::load_file(std::string_view file_path) {
-    std::ifstream f(std::string(file_path));
+    std::ifstream f{std::string(file_path)};
     if (!f.is_open()) {
-        Logging::logger()->warn("Cannot open provider file: {}", file_path);
+        core::Logging::logger()->warn("Cannot open provider file: {}", file_path);
         return false;
     }
     std::stringstream ss;
@@ -43,7 +43,7 @@ bool Registry::load_file(std::string_view file_path) {
             load_json(j);
         }
     } catch (const std::exception& e) {
-        Logging::logger()->error("Failed to parse provider file {}: {}", file_path, e.what());
+        core::Logging::logger()->error("Failed to parse provider file {}: {}", file_path, e.what());
         return false;
     }
     return true;
@@ -54,7 +54,7 @@ bool Registry::load_json(const nlohmann::json& j) {
     if (!parse_provider(j, entry)) return false;
     auto err = validate(entry);
     if (err) {
-        Logging::logger()->warn("Invalid provider {}: {}", entry.id, *err);
+        core::Logging::logger()->warn("Invalid provider {}: {}", entry.id, *err);
         return false;
     }
     std::lock_guard<std::mutex> lock(mutex_);
@@ -134,7 +134,7 @@ bool Registry::export_file(std::string_view file_path) const {
                           p.format == ApiFormat::Bedrock ? "bedrock" : "custom";
         arr.push_back(j);
     }
-    std::ofstream f(std::string(file_path));
+    std::ofstream f{std::string(file_path)};
     if (!f) return false;
     f << arr.dump(2);
     return true;

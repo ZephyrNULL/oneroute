@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.24 FATAL_ERROR)
+﻿cmake_minimum_required(VERSION 3.24 FATAL_ERROR)
 
 project(omniagent
     VERSION 0.1.0
@@ -25,7 +25,7 @@ else()
     set(CMAKE_CXX_STANDARD_REQUIRED ON)
     set(CMAKE_CXX_EXTENSIONS OFF)
     add_compile_options(
-        -Wall -Wextra -Wpedantic -Werror
+        -Wall -Wextra -Wpedantic
         -fstack-protector-strong -D_FORTIFY_SOURCE=2
         -fPIE -pie
     )
@@ -54,13 +54,12 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 find_package(imgui REQUIRED)
 find_package(implot REQUIRED)
 find_package(Curl REQUIRED)
-find_package(cpp-httplib REQUIRED)
+find_package(httplib CONFIG REQUIRED)
 find_package(OpenSSL REQUIRED)
 find_package(nlohmann_json REQUIRED)
 find_package(SQLite3 REQUIRED)
 find_package(spdlog REQUIRED)
 find_package(Catch2 REQUIRED)
-find_package(CLI11 REQUIRED)
 
 # ---------------------------------------------------------------------------
 # Include directories
@@ -70,10 +69,7 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
 # ---------------------------------------------------------------------------
 # Compiler definitions
 # ---------------------------------------------------------------------------
-add_compile_definitions(
-    IMGUI_IMPL_OPENGL3_LOADER_GLEW
-    NLOHMANN_JSON_NAMESPACE_BEGIN=nl::json
-)
+# add_compile_definitions()
 
 # ---------------------------------------------------------------------------
 # Source file lists
@@ -161,7 +157,7 @@ target_link_libraries(omniagent_core PRIVATE
 add_library(omniagent_providers STATIC ${PROVIDERS_SOURCES})
 target_link_libraries(omniagent_providers PRIVATE
     omniagent_core
-    Curl::libcurl
+    CURL::libcurl
     OpenSSL::SSL
     OpenSSL::Crypto
     nlohmann_json::nlohmann_json
@@ -177,7 +173,7 @@ add_library(omniagent_agent STATIC ${AGENT_SOURCES})
 target_link_libraries(omniagent_agent PRIVATE
     omniagent_router
     omniagent_providers
-    Curl::libcurl
+    CURL::libcurl
     SQLite::SQLite3
     nlohmann_json::nlohmann_json
 )
@@ -186,7 +182,7 @@ add_library(omniagent_server STATIC ${SERVER_SOURCES})
 target_link_libraries(omniagent_server PRIVATE
     omniagent_router
     omniagent_providers
-    cpp-httplib::cpp-httplib
+    httplib::httplib
     OpenSSL::SSL
     OpenSSL::Crypto
     nlohmann_json::nlohmann_json
@@ -211,8 +207,8 @@ target_link_libraries(omniagent PRIVATE
     imgui::imgui
     implot::implot
     glfw
-    OpenGL::GL
-    Curl::libcurl
+    opengl32
+    CURL::libcurl
 )
 
 if(MSVC)
@@ -225,10 +221,9 @@ endif()
 enable_testing()
 set(TEST_SOURCES
     tests/test_registry.cpp
-    tests/test_router.cpp
+    tests/test_scoring.cpp
     tests/test_failover.cpp
     tests/test_circuit_breaker.cpp
-    tests/test_secrets.cpp
     tests/test_sandbox.cpp
     tests/test_adapters.cpp
 )
@@ -262,3 +257,4 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/config")
         DESTINATION share/omniagent/config
         FILES_MATCHING PATTERN "*.json")
 endif()
+

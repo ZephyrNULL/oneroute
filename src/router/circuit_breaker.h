@@ -36,7 +36,7 @@ private:
     CircuitState state_ = CircuitState::Closed;
     uint32_t consecutive_failures_ = 0;
     uint32_t consecutive_successes_ = 0;
-    core::TimePoint opened_at_;
+    TimePoint opened_at_;
     mutable std::mutex mutex_;
 };
 
