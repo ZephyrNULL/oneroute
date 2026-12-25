@@ -2,6 +2,7 @@
 #include <providers/registry.h>
 #include <string>
 
+using namespace omniagent;
 using namespace omniagent::providers;
 
 TEST_CASE("Registry loads provider JSON", "[registry]") {

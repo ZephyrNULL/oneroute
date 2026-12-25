@@ -1,5 +1,6 @@
 #include "agent/tools/shell_tool.h"
 #include "core/logging.h"
+#include <nlohmann/json.hpp>
 #include <cstdlib>
 #include <cstdio>
 #include <array>
@@ -47,7 +48,11 @@ ToolResult ShellTool::execute(const providers::ToolCall& call) {
         std::array<char, 4096> buffer;
         std::string output;
         std::string full_cmd = command + " 2>&1";
+#ifdef _WIN32
+        std::unique_ptr<FILE, decltype(&_pclose)> pipe(_popen(full_cmd.c_str(), "r"), _pclose);
+#else
         std::unique_ptr<FILE, decltype(&pclose)> pipe(popen(full_cmd.c_str(), "r"), pclose);
+#endif
         if (!pipe) {
             result.success = false;
             result.error = "Failed to execute command";

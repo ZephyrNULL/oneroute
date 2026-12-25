@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ui/imgui_backend.h"
 #include <GLFW/glfw3.h>
 #include <string>
 #include <memory>
@@ -18,6 +19,7 @@ public:
     GLFWwindow* handle() const { return window_; }
 
 private:
+    ui::ImGuiBackend backend_;
     GLFWwindow* window_ = nullptr;
     int width_ = 0;
     int height_ = 0;

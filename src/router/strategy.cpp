@@ -34,7 +34,7 @@ std::vector<RoutingCandidate> LowestCostStrategy::select(
     const std::string& current_provider) const {
     std::vector<RoutingCandidate> result;
     for (auto& p : providers) {
-        double weight = (p.tier == providers::ProviderTier::Free) ? 1.0 : 0.5;
+        double weight = (p.tier == ProviderTier::Free) ? 1.0 : 0.5;
         result.push_back({p.id, p.id, weight});
     }
     std::sort(result.begin(), result.end(),
@@ -50,7 +50,7 @@ std::vector<RoutingCandidate> FreeFirstStrategy::select(
     std::vector<RoutingCandidate> free, paid;
     for (auto& p : providers) {
         RoutingCandidate c{p.id, p.id, 1.0};
-        if (p.tier == providers::ProviderTier::Free || p.tier == providers::ProviderTier::Local)
+        if (p.tier == ProviderTier::Free || p.tier == ProviderTier::Local)
             free.push_back(c);
         else
             paid.push_back(c);

@@ -1,5 +1,6 @@
 #include "server/openai_gateway.h"
 #include "core/logging.h"
+#include "providers/registry.h"
 #include "router/router.h"
 #include <httplib.h>
 #include <nlohmann/json.hpp>
@@ -37,7 +38,7 @@ uint16_t OpenAIGateway::start(uint16_t port,
         svr.Post("/v1/chat/completions", [&](const httplib::Request& req, httplib::Response& res) {
             // Auth check
             if (!api_key_.empty()) {
-                auto auth = req.header_value("Authorization");
+                auto auth = req.get_header_value("Authorization");
                 if (auth != "Bearer " + api_key_) {
                     res.status = 401;
                     res.set_content("Unauthorized", "text/plain");

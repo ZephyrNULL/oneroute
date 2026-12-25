@@ -3,6 +3,7 @@
 #include <core/types.h>
 #include <vector>
 
+using namespace omniagent;
 using namespace omniagent::router;
 
 TEST_CASE("Scorer ranks candidates", "[scoring]") {

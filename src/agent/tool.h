@@ -1,6 +1,8 @@
 #pragma once
 
 #include "core/types.h"
+#include "agent/loop.h"
+#include "providers/provider.h"
 #include <string>
 #include <vector>
 #include <map>

@@ -36,6 +36,10 @@ ChatResponse CohereAdapter::chat(const ChatRequest& req) {
 
     struct curl_slist* headers = nullptr;
     headers = curl_slist_append(headers, "Content-Type: application/json");
+    if (!api_key_.empty()) {
+        std::string auth = "Authorization: Bearer " + api_key_;
+        headers = curl_slist_append(headers, auth.c_str());
+    }
 
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
     curl_easy_setopt(curl, CURLOPT_POST, 1L);

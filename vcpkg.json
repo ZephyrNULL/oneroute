@@ -5,7 +5,10 @@
   "homepage": "https://github.com/omniagent/omniagent",
   "license": "MIT",
   "dependencies": [
-    "imgui",
+    {
+      "name": "imgui",
+      "features": [ "docking-experimental", "glfw-binding", "opengl3-binding" ]
+    },
     "implot",
     "curl",
     "cpp-httplib",

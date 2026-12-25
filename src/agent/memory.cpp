@@ -93,7 +93,7 @@ void Memory::clear(std::string_view conversation_id) {
 
 bool Memory::export_markdown(std::string_view conversation_id, std::string_view out_path) {
     auto entries = get_history(conversation_id, 1000);
-    std::ofstream f(std::string(out_path));
+    std::ofstream f{std::string(out_path)};
     if (!f) return false;
     for (auto it = entries.rbegin(); it != entries.rend(); ++it) {
         f << "## " << it->role << "\n\n" << it->content << "\n\n";
@@ -108,7 +108,7 @@ bool Memory::export_json(std::string_view conversation_id, std::string_view out_
         arr.push_back({{"id", e.id}, {"conversation_id", e.conversation_id},
                        {"role", e.role}, {"content", e.content}, {"timestamp", e.timestamp}});
     }
-    std::ofstream f(std::string(out_path));
+    std::ofstream f{std::string(out_path)};
     if (!f) return false;
     f << arr.dump(2);
     return true;

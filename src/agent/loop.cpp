@@ -19,7 +19,7 @@ std::string AgentLoop::run(std::string_view user_input,
                             std::atomic<bool>& stop_flag,
                             std::vector<AgentStep>& trace_out) {
     std::vector<providers::ChatMessage> messages = system_messages;
-    messages.push_back({"user", std::string(user_input), "", "", ""});
+    messages.push_back({"user", std::string(user_input), "", ""});
 
     std::string final_response;
 
@@ -40,7 +40,7 @@ std::string AgentLoop::run(std::string_view user_input,
             for (auto& t : available_tools) {
                 tools_desc += t.name + "(" + t.arguments + "), ";
             }
-            messages.push_back({"system", tools_desc, "", "", ""});
+            messages.push_back({"system", tools_desc, "", ""});
         }
 
         auto resp = router_->chat(req, {}, sensitive_);

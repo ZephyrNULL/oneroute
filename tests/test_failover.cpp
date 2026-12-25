@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+using namespace omniagent;
 using namespace omniagent::router;
 using namespace omniagent::providers;
 
@@ -36,12 +37,12 @@ private:
 TEST_CASE("Failover succeeds on second provider", "[failover]") {
     RoutingConfig config;
     config.max_failover_hops = 5;
-    auto strategy = make_strategy("priority");
+    std::shared_ptr<Strategy> strategy(make_strategy("priority"));
     auto key_rot = std::make_shared<KeyRotation>();
     auto health = std::make_shared<HealthTracker>();
 
     auto factory = [](const ProviderEntry& entry) {
-        return std::make_unique<TestAdapter>(entry, true, FailureType::Http500);
+        return std::make_unique<TestAdapter>(entry, true, FailureType::Http5xx);
     };
 
     FailoverEngine engine(config, strategy, key_rot, health, factory);
@@ -60,7 +61,7 @@ TEST_CASE("Failover succeeds on second provider", "[failover]") {
 
     ChatRequest req;
     req.model = "test-model";
-    req.messages = {{"user", "hi", "", "", ""}};
+    req.messages = {{"user", "hi", "", ""}};
 
     auto resp = engine.execute(req, {p1, p2}, false);
     REQUIRE(resp.error.empty());
@@ -71,12 +72,12 @@ TEST_CASE("Failover succeeds on second provider", "[failover]") {
 TEST_CASE("Failover exhausts all providers", "[failover]") {
     RoutingConfig config;
     config.max_failover_hops = 5;
-    auto strategy = make_strategy("priority");
+    std::shared_ptr<Strategy> strategy(make_strategy("priority"));
     auto key_rot = std::make_shared<KeyRotation>();
     auto health = std::make_shared<HealthTracker>();
 
     auto factory = [](const ProviderEntry& entry) {
-        return std::make_unique<TestAdapter>(entry, true, FailureType::Http500);
+        return std::make_unique<TestAdapter>(entry, true, FailureType::Http5xx);
     };
 
     FailoverEngine engine(config, strategy, key_rot, health, factory);
@@ -89,7 +90,7 @@ TEST_CASE("Failover exhausts all providers", "[failover]") {
 
     ChatRequest req;
     req.model = "test-model";
-    req.messages = {{"user", "hi", "", "", ""}};
+    req.messages = {{"user", "hi", "", ""}};
 
     auto resp = engine.execute(req, {p1}, false);
     REQUIRE(!resp.error.empty());
@@ -99,7 +100,7 @@ TEST_CASE("Failover exhausts all providers", "[failover]") {
 TEST_CASE("Sensitive conversation restricted to allowed providers", "[failover]") {
     RoutingConfig config;
     config.max_failover_hops = 5;
-    auto strategy = make_strategy("priority");
+    std::shared_ptr<Strategy> strategy(make_strategy("priority"));
     auto key_rot = std::make_shared<KeyRotation>();
     auto health = std::make_shared<HealthTracker>();
 
@@ -127,7 +128,7 @@ TEST_CASE("Sensitive conversation restricted to allowed providers", "[failover]"
 
     ChatRequest req;
     req.model = "test-model";
-    req.messages = {{"user", "secret", "", "", ""}};
+    req.messages = {{"user", "secret", "", ""}};
 
     auto resp = engine.execute(req, {trusted, untrusted}, true);
     REQUIRE(resp.error.empty());
