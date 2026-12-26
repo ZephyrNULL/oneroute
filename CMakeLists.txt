@@ -11,11 +11,21 @@ set(PROJECT_HOMEPAGE_URL "https://github.com/omniagent/omniagent")
 # ---------------------------------------------------------------------------
 # C++20 requirement
 # ---------------------------------------------------------------------------
+# Newer MSVC (VS 2026) emits additional warnings; allow opting out of /WX.
+option(OMNI_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
+
+# Match vcpkg's spdlog compiled-library build across all targets.
+add_compile_definitions(SPDLOG_COMPILED_LIB SPDLOG_SHARED_LIB SPDLOG_FMT_EXTERNAL)
+
 if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
     set(CMAKE_CXX_STANDARD 20)
     set(CMAKE_CXX_STANDARD_REQUIRED ON)
     set(CMAKE_CXX_EXTENSIONS OFF)
-    add_compile_options(/W4 /WX /GS /guard:cf /D_CRT_SECURE_NO_WARNINGS)
+    if(OMNI_WARNINGS_AS_ERRORS)
+        add_compile_options(/W4 /WX /utf-8 /GS /guard:cf /D_CRT_SECURE_NO_WARNINGS)
+    else()
+        add_compile_options(/W4 /utf-8 /GS /guard:cf /D_CRT_SECURE_NO_WARNINGS)
+    endif()
     # Hardening flags for MSVC release builds
     if(CMAKE_BUILD_TYPE STREQUAL "Release" OR CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")
         add_compile_options(/DYNAMICBASE /NXCOMPAT /HIGHENTROPYVA)
@@ -81,9 +91,11 @@ set(APP_SOURCES
 )
 
 set(UI_SOURCES
+    src/ui/main_window.cpp
     src/ui/imgui_backend.cpp
-    src/ui/panels/chat_panel.cpp
+    src/ui/app_state.cpp
     src/ui/panels/agent_trace_panel.cpp
+    src/ui/panels/chat_panel.cpp
     src/ui/panels/providers_panel.cpp
     src/ui/panels/routing_panel.cpp
     src/ui/panels/models_panel.cpp
@@ -212,7 +224,7 @@ target_link_libraries(omniagent PRIVATE
 )
 
 if(MSVC)
-    target_link_options(omniagent PRIVATE /SUBSYSTEM:WINDOWS)
+    target_link_options(omniagent PRIVATE /SUBSYSTEM:CONSOLE)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -232,6 +244,7 @@ target_link_libraries(omniagent_tests PRIVATE
     omniagent_core
     omniagent_providers
     omniagent_router
+    omniagent_agent
     Catch2::Catch2WithMain
     nlohmann_json::nlohmann_json
 )

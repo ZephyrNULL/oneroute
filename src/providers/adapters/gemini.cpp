@@ -74,6 +74,18 @@ ChatResponse GeminiAdapter::parse_response(std::string_view body) const {
 ChatResponse GeminiAdapter::chat(const ChatRequest& req) {
     ChatResponse resp;
     std::string url = build_url(req.model);
+    if (!api_key_.empty()) {
+        CURL* escape_curl = curl_easy_init();
+        if (escape_curl) {
+            char* encoded = curl_easy_escape(escape_curl, api_key_.c_str(),
+                                             static_cast<int>(api_key_.size()));
+            if (encoded) {
+                url += "?key=" + std::string(encoded);
+                curl_free(encoded);
+            }
+            curl_easy_cleanup(escape_curl);
+        }
+    }
     std::string body = translate_request(req);
 
     CURL* curl = curl_easy_init();

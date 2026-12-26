@@ -1,5 +1,6 @@
 #include "agent/tools/http_tool.h"
 #include "core/logging.h"
+#include <nlohmann/json.hpp>
 #include <curl/curl.h>
 #include <sstream>
 

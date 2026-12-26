@@ -15,10 +15,10 @@ public:
 
     void set_workspace(std::string_view dir);
     std::string workspace() const { return workspace_; }
+    bool is_path_safe(std::string_view path) const;
 
 private:
     std::string workspace_;
-    bool is_path_safe(std::string_view path) const;
 };
 
 } // namespace omniagent::agent

@@ -7,7 +7,7 @@ void KeyRotation::add_key(std::string_view provider_id, KeyInfo key) {
     keys_[std::string(provider_id)].push_back(std::move(key));
 }
 
-std::optional<KeyInfo> KeyRotation::next_key(std::string_view provider_id) {
+std::optional<KeyRotation::KeyInfo> KeyRotation::next_key(std::string_view provider_id) {
     std::lock_guard<std::mutex> lock(mutex_);
     auto it = keys_.find(std::string(provider_id));
     if (it == keys_.end() || it->second.empty()) return std::nullopt;
@@ -53,7 +53,7 @@ void KeyRotation::mark_success(std::string_view provider_id, std::string_view ke
     }
 }
 
-std::vector<KeyInfo> KeyRotation::keys_for(std::string_view provider_id) const {
+std::vector<KeyRotation::KeyInfo> KeyRotation::keys_for(std::string_view provider_id) const {
     std::lock_guard<std::mutex> lock(mutex_);
     auto it = keys_.find(std::string(provider_id));
     if (it == keys_.end()) return {};

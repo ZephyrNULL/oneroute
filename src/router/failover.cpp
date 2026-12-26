@@ -1,4 +1,5 @@
 #include "router/failover.h"
+#include "providers/registry.h"
 #include "core/logging.h"
 #include "core/redaction.h"
 #include <chrono>
@@ -17,6 +18,7 @@ FailoverEngine::FailoverEngine(const RoutingConfig& config,
       strategy_(std::move(strategy)),
       key_rotation_(std::move(key_rotation)),
       health_(std::move(health)),
+      scorer_(config),
       adapter_factory_(std::move(adapter_factory)) {}
 
 FailureType FailoverEngine::classify_failure(long http_code,
@@ -97,9 +99,9 @@ bool FailoverEngine::is_privacy_allowed(const ProviderEntry& p,
                                          bool sensitive) const {
     if (sensitive) {
         // Sensitive conversations: only trusted or local providers, and must allow failover
-        if (p.data_sensitivity == providers::DataSensitivity::LocalOnly)
+        if (p.data_sensitivity == DataSensitivity::LocalOnly)
             return true;
-        if (p.data_sensitivity == providers::DataSensitivity::Trusted && p.allow_failover_target)
+        if (p.data_sensitivity == DataSensitivity::Trusted && p.allow_failover_target)
             return true;
         return false;
     }

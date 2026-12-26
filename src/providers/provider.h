@@ -51,6 +51,10 @@ public:
 
     const ProviderEntry& entry() const { return entry_; }
 
+    // API key supplied by the caller (never read from config or logged).
+    void set_api_key(std::string key) { api_key_ = std::move(key); }
+    const std::string& api_key() const { return api_key_; }
+
     // Execute a chat completion. Derived classes implement the protocol-specific logic.
     virtual ChatResponse chat(const ChatRequest& req) = 0;
 
@@ -64,6 +68,7 @@ public:
 
 protected:
     ProviderEntry entry_;
+    std::string api_key_;
 };
 
 } // namespace omniagent::providers

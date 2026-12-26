@@ -33,7 +33,7 @@ void Toasts::render() {
     if (toasts_.empty()) return;
 
     ImGuiViewport* vp = ImGui::GetMainViewport();
-    ImVec2 pos = vp->Pos + ImVec2(20.0f, vp->Size.y - 80.0f);
+    ImVec2 pos(vp->Pos.x + 20.0f, vp->Pos.y + vp->Size.y - 80.0f);
     ImGui::SetNextWindowPos(pos, ImGuiCond_Always);
     ImGui::SetNextWindowSize(ImVec2(400, 0));
     ImGui::Begin("##toasts", nullptr,

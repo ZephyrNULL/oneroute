@@ -1,4 +1,5 @@
 #include "agent/tools/calc_tool.h"
+#include <nlohmann/json.hpp>
 #include <cmath>
 #include <sstream>
 

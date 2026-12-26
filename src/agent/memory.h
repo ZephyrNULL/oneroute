@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/types.h"
+#include <sqlite3.h>
 #include <string>
 #include <vector>
 #include <memory>

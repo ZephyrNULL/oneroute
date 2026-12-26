@@ -11,6 +11,7 @@ enum class CircuitState { Closed, Open, HalfOpen };
 
 class CircuitBreaker {
 public:
+    CircuitBreaker() : CircuitBreaker(5, 30, 3) {}
     CircuitBreaker(uint32_t failure_threshold,
                    uint32_t cooldown_seconds,
                    uint32_t half_open_successes);

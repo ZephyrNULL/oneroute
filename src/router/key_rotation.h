@@ -1,9 +1,12 @@
 #pragma once
 
 #include <string>
+#include <string_view>
 #include <vector>
 #include <map>
 #include <mutex>
+#include <optional>
+#include <cstdint>
 
 namespace omniagent::router {
 

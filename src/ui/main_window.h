@@ -25,6 +25,7 @@ public:
 
 private:
     bool show_demo_ = false;
+    bool dock_initialized_ = false;
 
     ChatPanel chat_panel_;
     ProvidersPanel providers_panel_;

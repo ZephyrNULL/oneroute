@@ -10,7 +10,7 @@ CircuitBreaker::CircuitBreaker(uint32_t failure_threshold,
       cooldown_seconds_(cooldown_seconds),
       half_open_successes_(half_open_successes) {}
 
-CircuitBreaker::CircuitState CircuitBreaker::record_success() {
+CircuitState CircuitBreaker::record_success() {
     std::lock_guard<std::mutex> lock(mutex_);
     if (state_ == CircuitState::HalfOpen) {
         ++consecutive_successes_;
@@ -25,7 +25,7 @@ CircuitBreaker::CircuitState CircuitBreaker::record_success() {
     return state_;
 }
 
-CircuitBreaker::CircuitState CircuitBreaker::record_failure() {
+CircuitState CircuitBreaker::record_failure() {
     std::lock_guard<std::mutex> lock(mutex_);
     ++consecutive_failures_;
     if (state_ == CircuitState::HalfOpen) {

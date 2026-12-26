@@ -11,7 +11,9 @@ void UsagePanel::render(bool* open) {
     }
     ImGui::Text("Usage statistics and cost tracking");
     if (ImPlot::BeginPlot("##cost_plot", ImVec2(-1, 200))) {
-        ImPlot::PlotLine("cost", nullptr, nullptr, 0);
+        const float xs[] = { 0.0f };
+        const float ys[] = { 0.0f };
+        ImPlot::PlotLine("cost", xs, ys, 1);
         ImPlot::EndPlot();
     }
     ImGui::End();

@@ -6,9 +6,13 @@
 #include "core/database.h"
 #include "ui/imgui_backend.h"
 #include "ui/main_window.h"
+#include "ui/app_state.h"
+#include <filesystem>
 #include <iostream>
 
 int main(int argc, char** argv) {
+    std::filesystem::create_directories("data");
+
     // Initialize logging
     omniagent::core::Logging::init(true, true, "logs", spdlog::level::info);
     auto log = omniagent::core::Logging::logger();
@@ -28,6 +32,9 @@ int main(int argc, char** argv) {
     // Initialize secret store
     auto& secrets = omniagent::core::SecretStore::instance();
     secrets.initialize("data/secrets.vault");
+
+    // Initialize UI state (loads providers, sets up connected model, etc.)
+    omniagent::ui::AppState::instance().initialize();
 
     // Create and run the application window
     omniagent::app::Window window;
